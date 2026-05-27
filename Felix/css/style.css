@@ -1,0 +1,221 @@
+:root {
+    --heading-color: #3c3c3c;
+}
+
+* {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+
+}
+
+body {
+    font-family: 'Amiri', sans-serif;
+    overflow-x: hidden;
+}
+
+.container {
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+
+.heading {
+    text-align: center;
+    text-shadow: 3px 2px 8px rgba(0, 0, 0, 0.6);
+    font-size: 60px;
+    letter-spacing: -3px;
+    color: var(--heading-color);
+    font-weight: 600;
+    margin: 60px auto 0 auto;
+    position: relative;
+    overflow: hidden;
+
+
+}
+
+.main {
+    background-image: url('../images/img1.jpeg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 100vh;
+}
+
+
+.box .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+    overflow: hidden;
+
+}
+
+.b1 .container {
+    grid-template-columns: repeat(3, minmax(0, 300px));
+    gap: 10px;
+    justify-content: center;
+   
+}
+
+
+.before, .after {
+
+    position: absolute;
+    display: block;
+    width: 30%;
+    background-color: var(--heading-color);
+    height: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 0;
+    border-radius: 5px;
+
+
+}
+
+.before::before, .after::before, .before::after, .after::after {
+    content: '';
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    top: 0;
+    border-radius: 5px;
+    background-color: #5e5d5d;
+    transform: translateY(0);
+    transition: 1s;
+}
+
+
+.before::before, .after::before {
+    filter: blur(3px);
+}
+
+.before::before, .before::after {
+    left: 0;
+    animation: spin1 1.5s infinite alternate-reverse;
+
+}
+
+.before {
+    left: 0;
+    right: auto;
+}
+
+
+.after::before, .after::after {
+    right: 0;
+    animation: spin2 1.5s infinite alternate-reverse;
+
+}
+
+.after {
+    right: 0;
+    left: auto;
+}
+
+
+
+
+@keyframes spin1 {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes spin2 {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+.box {
+    margin-bottom: 60px;
+}
+
+.box .card {
+    transition: 0.3s;
+
+}
+
+.box .card img {
+    display: block;
+    object-fit: cover;
+    object-position: top;
+    margin-top: 30px;
+    border-radius: 5px;
+    transition: 1s;
+
+}
+
+.box .card img:hover {
+    transform: translate(0, -25px);
+    box-shadow: 5px 10px 5px gray, -5px 10px 5px gray;
+}
+
+/*Responsive*/
+
+/*small*/
+@media (max-width: 766px) {
+    .heading {
+        font-size: 40px;
+        width: 100%;
+        margin: 40px auto 0;
+    }
+
+    .before, .after {
+        width: 20%;
+    }
+     .box .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 767px) and (max-width: 991px) {
+    .heading {
+        font-size: 45px;
+    }
+
+    .before, .after {
+        width: 20%;
+    }
+
+    .box .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (min-width: 768px) {
+    .container, .heading {
+        width: 760px;
+    }
+
+}
+
+/*medium*/
+@media (min-width: 992px) {
+    .container, .heading {
+        width: 970px;
+    }
+
+
+}
+
+/*large*/
+@media (min-width: 1200px) {
+    .container, .heading {
+        width: 1190px;
+    }
+
+
+}
